@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پیش‌بینی جام جهانی ۲۰۲۶</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1f2d45;
+    --accent: #3b82f6;
+    --accent2: #10b981;
+    --danger: #ef4444;
+    --text: #f1f5f9;
+    --muted: #64748b;
+    --gold: #f59e0b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .logo { font-size: 2rem; }
+
+  header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #60a5fa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  header p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 1rem 2rem 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .tab {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab:hover { color: var(--text); }
+
+  main { max-width: 900px; margin: 0 auto; padding: 2rem; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── Predict Page ── */
+  .match-selector {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .match-selector h2 { font-size: 1rem; color: var(--muted); margin-bottom: 1.5rem; font-weight: 400; }
+
+  .teams-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .team-select-box { display: flex; flex-direction: column; gap: 8px; }
+  .team-select-box label { font-size: 0.75rem; color: var(--muted); }
+
+  select {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  select:focus { outline: none; border-color: var(--accent); }
+
+  .vs-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .predict-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), #2563eb);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .predict-btn:hover { opacity: 0.9; }
+  .predict-btn:active { transform: scale(0.99); }
+
+  /* ── Result ── */
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .result-card.show { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .winner-section {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--surface2);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .winner-section .label { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+  .winner-name { font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+
+  .bars { margin-bottom: 2rem; display: flex; flex-direction: column; gap: 14px; }
+
+  .bar-row { }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; }
+  .bar-meta .name { color: var(--text); }
+  .bar-meta .pct { font-weight: 600; }
+  .bar-track { height: 10px; background: var(--surface2); border-radius: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 5px; transition: width 0.8s cubic-bezier(.4,0,.2,1); }
+  .fill-win { background: linear-gradient(90deg, #10b981, #34d399); }
+  .fill-draw { background: linear-gradient(90deg, #6366f1, #818cf8); }
+  .fill-lose { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .team-stat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  .team-stat-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: var(--accent); }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row .sk { color: var(--muted); }
+  .stat-row .sv { font-weight: 500; }
+
+  /* ── Fixtures Page ── */
+  .section-title {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fixture-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+
+  .fixture-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .fixture-card:hover { border-color: var(--accent); cursor: default; }
+
+  .fixture-team { font-size: 0.95rem; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .fixture-team.home { justify-content: flex-end; }
+  .fixture-team.away { justify-content: flex-start; }
+
+  .fixture-mid { text-align: center; }
+  .fixture-score { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+  .fixture-time { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .fixture-date { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+  .status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .status-live { background: #dc2626; color: white; animation: pulse 1.5s infinite; }
+  .status-fin { background: var(--surface2); color: var(--muted); }
+  .status-ns { background: #1e3a5f; color: #60a5fa; }
+
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+  .loading {
+    text-align: center;
+    padding: 3rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .loading::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 1rem auto 0;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .error-box {
+    background: #1a0a0a;
+    border: 1px solid #3d1515;
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: #fca5a5;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .error-box strong { display: block; margin-bottom: 6px; color: var(--danger); }
+
+  .api-key-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .api-key-section label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 8px; }
+
+  .api-key-row { display: flex; gap: 8px; }
+
+  .api-key-row input {
+    flex: 1;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: monospace;
+    font-size: 0.85rem;
+  }
+
+  .api-key-row input:focus { outline: none; border-color: var(--accent); }
+
+  .save-btn {
+    padding: 10px 20px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .save-btn:hover { background: #2563eb; }
+
+  .key-status { font-size: 0.75rem; margin-top: 6px; color: var(--muted); }
+  .key-status.ok { color: var(--accent2); }
+  .key-status.err { color: var(--danger); }
+
+  .groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .group-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+
+  .group-card h3 {
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .group-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .group-table th {
+    text-align: center;
+    color: var(--muted);
+    font-weight: 400;
+    padding: 4px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .group-table th:first-child { text-align: right; }
+  .group-table td {
+    padding: 6px 2px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .group-table td:first-child { text-align: right; display: flex; align-items: center; gap: 6px; }
+  .group-table tr:last-child td { border-bottom: none; }
+  .group-table tr.qualifies td:first-child { color: var(--accent2); font-weight: 600; }
+
+  .scorelines { display: flex; flex-direction: column; gap: 10px; }
+
+  .scoreline-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+  }
+
+  .scoreline-rank {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .scoreline-score {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    flex: 1;
+    text-align: center;
+  }
+
+  .scoreline-pct {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent2);
+    width: 50px;
+    text-align: left;
+  }
+
+  /* ── Teams Tab ── */
+  #team-search {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+  #team-search:focus { outline: none; border-color: var(--accent); }
+
+  .teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  .team-card-mini {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+  }
+  .team-card-mini:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .team-card-mini .flag { margin-bottom: 6px; display: flex; justify-content: center; }
+  .team-card-mini .name { font-size: 0.85rem; font-weight: 500; margin-bottom: 4px; }
+  .team-card-mini .rank-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 1px 8px;
+    border-radius: 10px;
+  }
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 1.25rem;
+  }
+  .back-btn:hover { text-decoration: underline; }
+
+  .team-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1.5rem;
+  }
+  .team-detail-header .flag { display: flex; align-items: center; }
+  .team-detail-header h2 { font-size: 1.4rem; font-weight: 700; }
+  .team-detail-header .rank-line { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+  .team-detail-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .team-detail-stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .team-detail-stat-box .label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+  .team-detail-stat-box .value { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+
+  .team-detail-games {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚽</div>
+  <div>
+    <h1>پیش‌بینی جام جهانی ۲۰۲۶</h1>
+    <p>داده‌های زنده · تحلیل هوشمند · پیش‌بینی نتایج</p>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showPage('predict', this)">پیش‌بینی</button>
+  <button class="tab" onclick="showPage('groups', this)">گروه‌ها</button>
+  <button class="tab" onclick="showPage('fixtures', this)">برنامه بازی‌ها</button>
+  <button class="tab" onclick="showPage('teams', this)">تیم‌ها</button>
+</div>
+
+<main>
+
+  <!-- ─── Predict Page ─── -->
+  <div id="page-predict" class="page active">
+    <div class="match-selector">
+      <h2>دو تیم رو انتخاب کن تا نتیجه پیش‌بینی بشه</h2>
+      <div class="teams-row">
+        <div class="team-select-box">
+          <label>تیم اول</label>
+          <select id="team1">
+            <option value="">انتخاب تیم...</option>
+          </select>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="team-select-box">
+          <label>تیم دوم</label>
+          <select id="team2">
+            <option value="">انتخاب تیم...</option>
+          </select>
+        </div>
+      </div>
+      <button class="predict-btn" onclick="doPrediction()">محاسبه پیش‌بینی ↗</button>
+    </div>
+
+    <div class="result-card" id="result-card">
+      <div class="winner-section">
+        <div class="label">احتمال بیشتر پیروزی</div>
+        <div class="winner-name" id="winner-name">—</div>
+      </div>
+
+      <div class="bars">
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="name" id="bar-label1">تیم ۱</span>
+            <span class="pct" id="pct1" style="color:#34d399">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill fill-win" id="fill1" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="name">مساوی</span>
+            <span class="pct" id="pct-draw" style="color:#818cf8">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill fill-draw" id="fill-draw" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="name" id="bar-label2">تیم ۲</span>
+            <span class="pct" id="pct2" style="color:#f87171">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill fill-lose" id="fill2" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="team-stat-card" id="stat-card1"></div>
+        <div class="team-stat-card" id="stat-card2"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="font-size: 14px; font-weight: 500; margin-bottom: 12px; color: var(--color-text-primary, #f1f5f9);">۳ نتیجه محتمل‌تر (بر اساس مدل آماری پواسون)</div>
+      <div class="scorelines" id="scorelines"></div>
+    </div>
+  </div>
+
+  <!-- ─── Groups Page ─── -->
+  <div id="page-groups" class="page">
+    <div id="groups-content">
+      <div class="loading">در حال دریافت گروه‌ها...</div>
+    </div>
+  </div>
+
+  <!-- ─── Fixtures Page ─── -->
+  <div id="page-fixtures" class="page">
+    <div id="fixtures-content">
+      <div class="loading">در حال دریافت بازی‌ها از سرور...</div>
+    </div>
+  </div>
+
+  <!-- ─── Teams Page ─── -->
+  <div id="page-teams" class="page">
+    <div id="teams-list-view">
+      <input type="text" id="team-search" placeholder="جستجوی تیم..." oninput="filterTeamsList()" />
+      <div class="teams-grid" id="teams-grid"></div>
+    </div>
+    <div id="team-detail-view" style="display:none">
+      <button class="back-btn" onclick="showTeamsList()">← بازگشت به لیست تیم‌ها</button>
+      <div id="team-detail-content"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ─── Team Data ───────────────────────────────────────────────────────────────
+// رنکینگ فیفا واقعی (۱۱ ژوئن ۲۰۲۶) + ارزش بازار واقعی (Transfermarkt، میلیون یورو)
+// منبع رنکینگ: FIFA.com | منبع ارزش بازار: Transfermarkt (via PlanetFootball, 14 ژوئن ۲۰۲۶)
+const TEAMS = {
+  "فرانسه":        { rank:3,  value:1520,  flag:"fr" },
+  "انگلیس":        { rank:4,  value:1360,  flag:"gb-eng" },
+  "اسپانیا":       { rank:2,  value:1220,  flag:"es" },
+  "پرتغال":        { rank:5,  value:1010,  flag:"pt" },
+  "آلمان":         { rank:10, value:947,   flag:"de" },
+  "برزیل":         { rank:6,  value:928.2, flag:"br" },
+  "آرژانتین":      { rank:1,  value:807.5, flag:"ar" },
+  "هلند":          { rank:8,  value:754.2, flag:"nl" },
+  "نروژ":          { rank:31, value:589.9, flag:"no" },
+  "بلژیک":         { rank:9,  value:547.5, flag:"be" },
+  "ساحل عاج":      { rank:33, value:522.1, flag:"ci" },
+  "سنگال":         { rank:15, value:478.1, flag:"sn" },
+  "ترکیه":         { rank:22, value:473.7, flag:"tr" },
+  "مراکش":         { rank:7,  value:447.7, flag:"ma" },
+  "سوئد":          { rank:38, value:406.08,flag:"se" },
+  "کرواسی":        { rank:11, value:387.3, flag:"hr" },
+  "آمریکا":        { rank:17, value:385.6, flag:"us" },
+  "اکوادور":       { rank:23, value:368.7, flag:"ec" },
+  "اروگوئه":       { rank:16, value:359.3, flag:"uy" },
+  "سوئیس":         { rank:19, value:332.5, flag:"ch" },
+  "کلمبیا":        { rank:13, value:302.35,flag:"co" },
+  "ژاپن":          { rank:18, value:270.85,flag:"jp" },
+  "الجزایر":       { rank:28, value:256.9, flag:"dz" },
+  "اتریش":         { rank:24, value:245.2, flag:"at" },
+  "غنا":           { rank:73, value:234.5, flag:"gh" },
+  "کانادا":        { rank:30, value:198.65,flag:"ca" },
+  "مکزیک":         { rank:14, value:191.85,flag:"mx" },
+  "چک":            { rank:40, value:188.18,flag:"cz" },
+  "اسکاتلند":      { rank:42, value:170.25,flag:"gb-sct" },
+  "پاراگوئه":      { rank:41, value:153.65,flag:"py" },
+  "بوسنی":         { rank:64, value:146.4, flag:"ba" },
+  "کنگو":          { rank:46, value:143.9, flag:"cd" },
+  "کره جنوبی":     { rank:25, value:139.05,flag:"kr" },
+  "مصر":           { rank:29, value:116.48,flag:"eg" },
+  "ازبکستان":      { rank:50, value:85.33, flag:"uz" },
+  "استرالیا":      { rank:27, value:77.45, flag:"au" },
+  "تونس":          { rank:45, value:69.95, flag:"tn" },
+  "هائیتی":        { rank:83, value:55.9,  flag:"ht" },
+  "کیپ ورد":       { rank:67, value:49.25, flag:"cv" },
+  "آفریقای جنوبی": { rank:60, value:49.25, flag:"za" },
+  "عربستان":       { rank:61, value:40.68, flag:"sa" },
+  "پاناما":        { rank:34, value:34.55, flag:"pa" },
+  "نیوزیلند":      { rank:85, value:34.45, flag:"nz" },
+  "ایران":         { rank:20, value:32.05, flag:"ir" },
+  "کوراسائو":      { rank:82, value:25.78, flag:"cw" },
+  "عراق":          { rank:57, value:21.2,  flag:"iq" },
+  "اردن":          { rank:63, value:20.3,  flag:"jo" },
+  "قطر":           { rank:56, value:19.93, flag:"qa" },
+};
+
+// تولید تگ تصویر پرچم واقعی (SVG) از کد ISO کشور — به‌جای ایموجی که در برخی سیستم‌ها (مثل انگلیس/اسکاتلند) درست نمایش داده نمی‌شود
+function flagImg(code, size = 20) {
+  return `<img src="https://flagcdn.com/${code}.svg" alt="" style="width:${size}px;height:${Math.round(size*0.75)}px;vertical-align:middle;border-radius:2px;object-fit:cover;display:inline-block" />`;
+}
+
+const MAX_VALUE = 1520; // بالاترین ارزش بازار (فرانسه) برای نرمال‌سازی
+
+// ۴ بازی آخر واقعی هر تیم (از سایت رسمی FIFA، شامل دوستانه‌ها و بازی‌های رسمی)
+// هر آیتم: [حریف, گل‌زده, گل‌خورده] — جدیدترین بازی آخر لیست است
+const LAST4 = {
+  "اسپانیا":       [["صربستان",3,0],["مصر",0,0],["عراق",1,1],["پرو",3,1]],
+  "فرانسه":        [["برزیل",2,1],["کلمبیا",3,1],["ساحل عاج",1,2],["ایرلندشمالی",3,1]],
+  "پرتغال":        [["مکزیک",0,0],["آمریکا",2,0],["شیلی",2,1],["کنگو",2,1]],
+  "برزیل":         [["کرواسی",3,1],["پاناما",6,2],["مصر",2,1],["مراکش",1,1]],
+  "مراکش":         [["پاراگوئه",2,1],["ماداگاسکار",4,0],["نروژ",1,1],["برزیل",1,1]],
+  "هلند":          [["اکوادور",1,1],["الجزایر",0,1],["ازبکستان",2,1],["ژاپن",2,2]],
+  "آلمان":         [["غنا",2,1],["فینلاند",4,0],["آمریکا",2,1],["کوراسائو",7,1]],
+  "بلژیک":         [["آمریکا",5,2],["مکزیک",1,1],["کرواسی",2,0],["تونس",5,0]],
+  "کرواسی":        [["کلمبیا",1,2],["برزیل",1,3],["بلژیک",0,2],["اسلوونی",2,1]],
+  "مکزیک":         [["غنا",2,0],["استرالیا",1,0],["صربستان",5,1],["آفریقای جنوبی",2,0]],
+  "کلمبیا":        [["کرواسی",1,2],["فرانسه",1,3],["کاستاریکا",3,1],["اردن",2,0]],
+  "آمریکا":        [["پرتغال",0,2],["سنگال",3,2],["آلمان",1,2],["پاراگوئه",4,1]],
+  "سنگال":         [["پرو",2,0],["گامبیا",3,1],["آمریکا",2,3],["عربستان",0,0]],
+  "اروگوئه":       [["مکزیک",0,0],["آمریکا",1,5],["انگلیس",1,1],["الجزایر",0,0]],
+  "سوئیس":         [["نروژ",0,0],["استرالیا",1,1],["قطر",1,1],["بوسنی",4,1]],
+  "ایران":         [["نیجریه",1,2],["کاستاریکا",5,0],["گامبیا",3,1],["مالی",2,0]],
+  "ژاپن":          [["اسکاتلند",1,0],["انگلیس",1,0],["ایسلند",1,0],["هلند",2,2]],
+  "کره جنوبی":     [["اتریش",0,1],["ترینیداد",5,0],["السالوادور",1,0],["چک",2,1]],
+  "ترکیه":         [["کوزوو",1,0],["مقدونیه",4,0],["ونزوئلا",2,1],["استرالیا",0,2]],
+  "اکوادور":       [["هلند",1,1],["عربستان",2,1],["گواتمالا",3,0],["ساحل عاج",0,0]],
+  "اتریش":         [["بوسنی",1,1],["غنا",5,1],["کره جنوبی",1,0],["تونس",1,0]],
+  "استرالیا":      [["کوراسائو",5,1],["مکزیک",0,1],["سوئیس",1,1],["ترکیه",2,0]],
+  "الجزایر":       [["مصر",1,3],["کره جنوبی",4,0],["اسکاتلند",1,0],["فرانسه",2,1]],
+  "مصر":           [["عربستان",4,0],["اسپانیا",0,0],["روسیه",1,0],["بلژیک",1,2]],
+  "کانادا":        [["تونس",0,0],["ازبکستان",2,0],["ایرلند",1,1],["بوسنی",1,1]],
+  "نروژ":          [["هلند",1,2],["سوئیس",0,0],["سوئد",3,1],["مراکش",1,1]],
+  "ساحل عاج":      [["مصر",2,3],["کره جنوبی",4,0],["اسکاتلند",1,0],["فرانسه",2,1]],
+  "پاناما":        [["آفریقای جنوبی",2,1],["برزیل",2,6],["دومینیکن",2,2],["بوسنی",1,1]],
+  "سوئد":          [["لهستان",3,2],["نروژ",3,1],["یونان",2,2],["تونس",0,1]],
+  "چک":            [["دانمارک",2,2],["گواتمالا",2,1],["کره جنوبی",1,2],["نروژ",0,0]],
+  "پاراگوئه":      [["مراکش",1,2],["نیکاراگوئه",4,0],["آمریکا",1,4],["نیجریه",0,0]],
+  "اسکاتلند":      [["ساحل عاج",0,1],["کوراسائو",4,1],["بولیوی",4,0],["هائیتی",0,1]],
+  "تونس":          [["هائیتی",0,1],["کانادا",0,0],["اتریش",0,1],["بلژیک",0,5]],
+  "کنگو":          [["جامائیکا",1,0],["دانمارک",0,0],["شیلی",1,2],["پرتغال",1,1]],
+  "ازبکستان":      [["گابن",3,1],["ونزوئلا",0,0],["کانادا",0,2],["هلند",1,2]],
+  "قطر":           [["تونس",0,3],["ایرلند",0,1],["السالوادور",0,0],["سوئیس",1,1]],
+  "عراق":          [["بولیوی",2,1],["آندورا",1,0],["اسپانیا",1,1],["ونزوئلا",0,2]],
+  "آفریقای جنوبی": [["پاناما",1,2],["نیکاراگوئه",0,0],["مکزیک",0,2],["چک",1,1]],
+  "عربستان":       [["صربستان",1,2],["اکوادور",1,2],["پورتوریکو",3,0],["سنگال",0,0]],
+  "بوسنی":         [["ایتالیا",1,1],["مقدونیه",0,0],["پاناما",1,1],["کانادا",1,1]],
+  "اردن":          [["کاستاریکا",2,2],["نیجریه",2,2],["سوئیس",1,4],["کلمبیا",0,2]],
+  "غنا":           [["اتریش",1,5],["آلمان",1,2],["مکزیک",0,2],["ولز",1,1]],
+  "کیپ ورد":       [["شیلی",2,4],["فینلاند",1,1],["صربستان",3,0],["برمودا",3,0]],
+  "کوراسائو":      [["استرالیا",1,5],["اسکاتلند",1,4],["آروبا",4,0],["آلمان",1,7]],
+  "نیوزیلند":      [["فینلاند",0,2],["شیلی",4,1],["هائیتی",0,4],["انگلیس",0,1]],
+  "هائیتی":        [["ایسلند",1,1],["نیوزیلند",4,0],["پرو",1,2],["اسکاتلند",0,1]],
+  "انگلیس":        [["اروگوئه",1,1],["ژاپن",0,1],["نیوزیلند",1,0],["کاستاریکا",3,0]],
+  "آرژانتین":      [["موریتانی",2,1],["زامبیا",5,0],["هندوراس",2,0],["ایسلند",3,0]],
+};
+
+// تخمین آمار حمله/دفاع بر اساس رنکینگ فیفا (برای نمایش آماری، نه پیش‌بینی)
+function deriveStats(rank) {
+  const norm = Math.max(0, 100 - rank);
+  return {
+    goals: +(1.0 + (norm / 100) * 1.6).toFixed(1),
+    def:   +(1.4 - (norm / 100) * 0.8).toFixed(1)
+  };
+}
+
+// محاسبه امتیاز فرم با لحاظ قدرت حریف (بر اساس رنکینگ فیفای حریف)
+// هر بازی: امتیاز پایه (برد=3, مساوی=1, باخت=0) ضرب در ضریب قدرت حریف
+// ضریب حریف قوی (رنک پایین) بیشتر از حریف ضعیف (رنک بالا) است
+function computeFormFromLast4(teamName) {
+  // ترکیب: بازی‌های جام جهانی (واقعی و زنده، اگر بازی شده باشه) + بازی‌های قبل از تورنومنت (LAST4 استاتیک)
+  // اولویت با جدیدترین بازی‌هاست؛ یعنی اگر تیمی ۲ بازی جام جهانی داشته، آخرین ۵ بازی = ۲ بازی WC + ۲ بازی آخر از LAST4
+  const wcGames = getWorldCupGamesForTeam(teamName); // جدیدترین اول
+  const preGames = (LAST4[teamName] || []).map(([oppName, gf, ga]) => ({ opp: oppName, gf, ga }));
+
+  const combined = [...wcGames, ...preGames].slice(0, 5); // ۵ بازی آخر، با اولویت بازی‌های جام جهانی
+
+  if (!combined.length) return { score: 50, games: [] };
+
+  let totalWeightedPts = 0;
+  let totalWeight = 0;
+  const detail = [];
+
+  combined.forEach(({ opp: oppName, gf, ga }) => {
+    const opp = TEAMS[oppName];
+    const oppRank = opp ? opp.rank : 60; // اگر حریف در لیست ۴۸ تیم نبود، رنک متوسط فرض می‌شود
+    // ضریب قدرت حریف: رنک ۱ → وزن ۲.0 | رنک ۸۵+ → وزن ۰.5
+    const weight = Math.max(0.5, 2.0 - (oppRank / 85) * 1.5);
+
+    let basePts;
+    let result;
+    if (gf > ga) { basePts = 3; result = 'W'; }
+    else if (gf === ga) { basePts = 1; result = 'D'; }
+    else { basePts = 0; result = 'L'; }
+
+    totalWeightedPts += basePts * weight;
+    totalWeight += 3 * weight; // حداکثر امتیاز ممکن برای این بازی
+
+    detail.push({ opp: oppName, gf, ga, result, oppRank, weight: +weight.toFixed(2) });
+  });
+
+  const score = Math.round((totalWeightedPts / totalWeight) * 100);
+  return { score, games: detail };
+}
+
+// استخراج بازی‌های جام جهانی انجام‌شده برای یک تیم خاص از دیتای زنده، جدیدترین اول
+function getWorldCupGamesForTeam(teamName) {
+  if (!allMatchesCache.length) return [];
+  const played = allMatchesCache.filter(m => m.score && m.score.ft);
+  const result = [];
+
+  played.forEach(m => {
+    const home = translateTeam(m.team1);
+    const away = translateTeam(m.team2);
+    if (home === teamName) {
+      result.push({ opp: away, gf: m.score.ft[0], ga: m.score.ft[1], date: m.date });
+    } else if (away === teamName) {
+      result.push({ opp: home, gf: m.score.ft[1], ga: m.score.ft[0], date: m.date });
+    }
+  });
+
+  result.sort((a, b) => new Date(b.date) - new Date(a.date)); // جدیدترین اول
+  return result;
+}
+
+// رایگان، بدون کلید، بدون بلاک شدن - openfootball public dataset (برای تب برنامه بازی‌ها و گروه‌ها)
+const FIXTURES_URL = 'https://raw.githubusercontent.com/openfootball/worldcup.json/master/2026/worldcup.json';
+
+// ─── Init ────────────────────────────────────────────────────────────────────
+(function init() {
+  const sel1 = document.getElementById('team1');
+  const sel2 = document.getElementById('team2');
+  Object.keys(TEAMS).sort((a,b) => TEAMS[a].rank - TEAMS[b].rank).forEach(name => {
+    sel1.innerHTML += `<option value="${name}">${name}</option>`;
+    sel2.innerHTML += `<option value="${name}">${name}</option>`;
+  });
+})();
+
+// ─── Match loading (برای تب‌های برنامه بازی‌ها و گروه‌ها) ──────────────────────
+let allMatchesCache = [];
+
+async function ensureMatchesLoaded() {
+  if (allMatchesCache.length) return allMatchesCache;
+  try {
+    const res = await fetch(FIXTURES_URL);
+    const data = await res.json();
+    allMatchesCache = data.matches || [];
+  } catch (e) {
+    console.error('خطا در دریافت بازی‌ها:', e);
+  }
+  return allMatchesCache;
+}
+
+// ─── Tabs ────────────────────────────────────────────────────────────────────
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'fixtures') loadFixtures();
+  if (name === 'groups') loadGroups();
+  if (name === 'teams') renderTeamsGrid();
+}
+
+// ─── Teams Tab ───────────────────────────────────────────────────────────────
+function renderTeamsGrid(filter = '') {
+  const grid = document.getElementById('teams-grid');
+  const names = Object.keys(TEAMS)
+    .filter(n => n.includes(filter))
+    .sort((a, b) => TEAMS[a].rank - TEAMS[b].rank);
+
+  grid.innerHTML = names.map(name => {
+    const d = TEAMS[name];
+    return `<div class="team-card-mini" onclick="showTeamDetail('${name}')">
+      <div class="flag">${flagImg(d.flag, 36)}</div>
+      <div class="name">${name}</div>
+      <div class="rank-badge">رنک #${d.rank}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterTeamsList() {
+  const q = document.getElementById('team-search').value.trim();
+  renderTeamsGrid(q);
+}
+
+function showTeamsList() {
+  document.getElementById('team-detail-view').style.display = 'none';
+  document.getElementById('teams-list-view').style.display = 'block';
+}
+
+async function showTeamDetail(name) {
+  await ensureMatchesLoaded();
+  const d = TEAMS[name];
+  const f = computeFormFromLast4(name);
+
+  document.getElementById('teams-list-view').style.display = 'none';
+  document.getElementById('team-detail-view').style.display = 'block';
+
+  document.getElementById('team-detail-content').innerHTML = `
+    <div class="team-detail-header">
+      <div class="flag">${flagImg(d.flag, 56)}</div>
+      <div>
+        <h2>${name}</h2>
+        <div class="rank-line">رنکینگ فیفا #${d.rank} &middot; ارزش بازار €${d.value}M</div>
+      </div>
+    </div>
+
+    <div class="team-detail-stats">
+      <div class="team-detail-stat-box">
+        <div class="label">رنکینگ فیفا</div>
+        <div class="value">#${d.rank}</div>
+      </div>
+      <div class="team-detail-stat-box">
+        <div class="label">ارزش بازار تیم</div>
+        <div class="value">€${d.value}M</div>
+      </div>
+      <div class="team-detail-stat-box">
+        <div class="label">امتیاز فرم (وزن‌دار)</div>
+        <div class="value">${f.score}/100</div>
+      </div>
+      <div class="team-detail-stat-box">
+        <div class="label">نتایج ۵ بازی اخیر</div>
+        <div class="value">${formBadges(f.games)}</div>
+      </div>
+    </div>
+
+    <div class="team-detail-games">
+      <div style="font-size:0.9rem;font-weight:500;margin-bottom:10px;color:var(--text)">۵ بازی اخیر (با رنکینگ حریف)</div>
+      ${formGamesDetail(f.games) || '<span style="color:var(--muted);font-size:0.85rem">داده‌ای ثبت نشده</span>'}
+    </div>
+  `;
+}
+
+// ─── Prediction Engine ───────────────────────────────────────────────────────
+// مدل بر پایه ۳ معیار واقعی: رنکینگ فیفا (وزن ۴۰٪) + ارزش بازار تیم (وزن ۳۵٪) + فرم اخیر در جام جهانی (وزن ۲۵٪)
+async function doPrediction() {
+  const t1 = document.getElementById('team1').value;
+  const t2 = document.getElementById('team2').value;
+  if (!t1 || !t2 || t1 === t2) {
+    alert('لطفاً دو تیم متفاوت انتخاب کن');
+    return;
+  }
+
+  await ensureMatchesLoaded();
+
+  const a = TEAMS[t1], b = TEAMS[t2];
+  const fa = computeFormFromLast4(t1);
+  const fb = computeFormFromLast4(t2);
+
+  // نرمال‌سازی رنکینگ (رنک پایین‌تر = بهتر) به مقیاس ۰-۱۰۰
+  const rankScoreA = Math.max(0, 100 - a.rank);
+  const rankScoreB = Math.max(0, 100 - b.rank);
+
+  // نرمال‌سازی ارزش بازار به مقیاس ۰-۱۰۰
+  const valScoreA = (a.value / MAX_VALUE) * 100;
+  const valScoreB = (b.value / MAX_VALUE) * 100;
+
+  const s1 = (rankScoreA * 0.40) + (valScoreA * 0.35) + (fa.score * 0.25);
+  const s2 = (rankScoreB * 0.40) + (valScoreB * 0.35) + (fb.score * 0.25);
+  const total = s1 + s2;
+
+  let p1 = Math.round((s1 / total) * 68);
+  let p2 = Math.round((s2 / total) * 68);
+  let pd = 100 - p1 - p2;
+
+  document.getElementById('bar-label1').innerHTML = `${flagImg(a.flag, 18)} ${t1} برنده`;
+  document.getElementById('bar-label2').innerHTML = `${flagImg(b.flag, 18)} ${t2} برنده`;
+  document.getElementById('pct1').textContent = p1 + '%';
+  document.getElementById('pct2').textContent = p2 + '%';
+  document.getElementById('pct-draw').textContent = pd + '%';
+
+  setTimeout(() => {
+    document.getElementById('fill1').style.width = p1 + '%';
+    document.getElementById('fill2').style.width = p2 + '%';
+    document.getElementById('fill-draw').style.width = pd + '%';
+  }, 50);
+
+  const winner = p1 > p2 ? `${flagImg(a.flag, 22)} ${t1}` : p2 > p1 ? `${flagImg(b.flag, 22)} ${t2}` : '🤝 مساوی';
+  document.getElementById('winner-name').innerHTML = winner;
+
+  document.getElementById('stat-card1').innerHTML = buildStatCard(t1, a, fa);
+  document.getElementById('stat-card2').innerHTML = buildStatCard(t2, b, fb);
+
+  renderScorelines(s1, s2, total);
+
+  document.getElementById('result-card').classList.add('show');
+}
+
+// ─── محاسبه ۳ نتیجه محتمل با مدل پواسون ────────────────────────────────────
+// میانگین گل مورد انتظار هر تیم از امتیاز کلی مدل (رنکینگ+ارزش بازار+فرم) مشتق میشه
+function factorial(n) { return n <= 1 ? 1 : n * factorial(n - 1); }
+function poissonProb(lambda, k) { return (Math.pow(lambda, k) * Math.exp(-lambda)) / factorial(k); }
+
+function renderScorelines(s1, s2, total) {
+  // نرمال‌سازی امتیاز هر تیم به میانگین گل مورد انتظار (محدوده واقع‌بینانه ۰.۵ تا ۳.۲)
+  const lambda1 = 0.5 + (s1 / total) * 2.7;
+  const lambda2 = 0.5 + (s2 / total) * 2.7;
+
+  const scorelines = [];
+  for (let i = 0; i <= 6; i++) {
+    for (let j = 0; j <= 6; j++) {
+      const p = poissonProb(lambda1, i) * poissonProb(lambda2, j);
+      scorelines.push({ i, j, p });
+    }
+  }
+  scorelines.sort((a, b) => b.p - a.p);
+  const top3 = scorelines.slice(0, 3);
+
+  const container = document.getElementById('scorelines');
+  container.innerHTML = top3.map((s, idx) => `
+    <div class="scoreline-row">
+      <div class="scoreline-rank">${idx + 1}</div>
+      <div class="scoreline-score">${s.i} - ${s.j}</div>
+      <div class="scoreline-pct">${(s.p * 100).toFixed(1)}%</div>
+    </div>
+  `).join('');
+}
+
+function formBadges(games) {
+  if (!games.length) return '<span style="color:var(--muted);font-size:0.8rem">بدون بازی ثبت‌شده</span>';
+  return games.map(g => {
+    const color = g.result === 'W' ? '#10b981' : g.result === 'D' ? '#818cf8' : '#ef4444';
+    const letter = g.result === 'W' ? 'ب' : g.result === 'D' ? 'م' : 'ش';
+    const tooltip = `مقابل ${g.opp} (رنک #${g.oppRank}): ${g.gf}-${g.ga}`;
+    return `<span title="${tooltip}" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:${color};color:white;font-size:0.7rem;font-weight:700;margin-left:4px">${letter}</span>`;
+  }).join('');
+}
+
+function formGamesDetail(games) {
+  if (!games.length) return '';
+  return games.map(g => {
+    const resultFa = g.result === 'W' ? 'برد' : g.result === 'D' ? 'مساوی' : 'باخت';
+    const color = g.result === 'W' ? '#34d399' : g.result === 'D' ? '#818cf8' : '#f87171';
+    return `<div style="display:flex;justify-content:space-between;font-size:0.78rem;padding:3px 0;color:var(--muted)">
+      <span>مقابل ${g.opp} <span style="opacity:0.6">(#${g.oppRank})</span></span>
+      <span style="color:${color};font-weight:600">${g.gf}-${g.ga} (${resultFa})</span>
+    </div>`;
+  }).join('');
+}
+
+function buildStatCard(name, d, f) {
+  return `
+    <h3>${flagImg(d.flag, 22)} ${name}</h3>
+    <div class="stat-row"><span class="sk">رنکینگ فیفا</span><span class="sv">#${d.rank}</span></div>
+    <div class="stat-row"><span class="sk">ارزش بازار تیم</span><span class="sv">€${d.value}M</span></div>
+    <div class="stat-row"><span class="sk">۵ بازی اخیر</span><span class="sv">${formBadges(f.games)}</span></div>
+    <div style="margin:6px 0">${formGamesDetail(f.games)}</div>
+    <div class="stat-row"><span class="sk">امتیاز فرم (با وزن قدرت حریف)</span><span class="sv">${f.score}/100</span></div>
+  `;
+}
+
+// ─── Fixtures (Live Data) ────────────────────────────────────────────────────
+
+async function loadFixtures() {
+  const container = document.getElementById('fixtures-content');
+  container.innerHTML = '<div class="loading">در حال دریافت بازی‌های جام جهانی...</div>';
+
+  try {
+    const res = await fetch(FIXTURES_URL);
+    if (!res.ok) throw new Error('خطا در دریافت داده از سرور');
+    const data = await res.json();
+    const matches = data.matches || [];
+    if (!matches.length) throw new Error('داده‌ای پیدا نشد');
+    renderFixtures(container, matches);
+  } catch (err) {
+    console.error(err);
+    container.innerHTML = `
+      <div class="error-box">
+        <strong>⚠️ خطا در اتصال:</strong>${err.message}<br><br>
+        اینترنتت رو چک کن و دوباره تلاش کن.
+      </div>`;
+  }
+}
+
+function translateTeam(name) {
+  const map = {
+    "Mexico":"مکزیک","South Africa":"آفریقای جنوبی","South Korea":"کره جنوبی","Canada":"کانادا",
+    "Qatar":"قطر","Switzerland":"سوئیس","Brazil":"برزیل","Morocco":"مراکش","Haiti":"هائیتی",
+    "Scotland":"اسکاتلند","USA":"آمریکا","Paraguay":"پاراگوئه","Australia":"استرالیا",
+    "Germany":"آلمان","Curaçao":"کوراسائو","Ivory Coast":"ساحل عاج","Côte d'Ivoire":"ساحل عاج",
+    "Ecuador":"اکوادور","Netherlands":"هلند","Japan":"ژاپن","Tunisia":"تونس","Belgium":"بلژیک",
+    "Egypt":"مصر","Iran":"ایران","IR Iran":"ایران","New Zealand":"نیوزیلند","Spain":"اسپانیا",
+    "Cape Verde":"کیپ ورد","Saudi Arabia":"عربستان","Uruguay":"اروگوئه","France":"فرانسه",
+    "Senegal":"سنگال","Norway":"نروژ","Argentina":"آرژانتین","Algeria":"الجزایر","Austria":"اتریش",
+    "Jordan":"اردن","Portugal":"پرتغال","Uzbekistan":"ازبکستان","Colombia":"کلمبیا","England":"انگلیس",
+    "Croatia":"کرواسی","Ghana":"غنا","Panama":"پاناما","Turkey":"ترکیه","Türkiye":"ترکیه",
+    "Sweden":"سوئد","Czech Republic":"چک","Czechia":"چک","Bosnia and Herzegovina":"بوسنی",
+    "Bosnia-Herzegovina":"بوسنی","DR Congo":"کنگو","Congo DR":"کنگو","Korea Republic":"کره جنوبی"
+  };
+  return map[name] || name;
+}
+
+function renderFixtures(container, matches) {
+  const withScore = matches.filter(m => m.score && m.score.ft);
+  const groupStage = matches.filter(m => m.group);
+  const knockout = matches.filter(m => !m.group);
+
+  // مرتب‌سازی واقعی بر اساس تاریخ (رشته YYYY-MM-DD قابل مقایسه مستقیم) و سپس ساعت
+  // این روش قوی‌تر از new Date(date+time) است چون به فرمت دقیق ساعت حساس نیست
+  const sortKey = (m) => {
+    const datePart = (m.date || '0000-00-00').replace(/-/g, ''); // مثل "20260620"
+    const timePart = (m.time || '00:00').replace(':', '').padStart(4, '0'); // مثل "1430"
+    return datePart + timePart;
+  };
+  const finished = [...withScore]
+    .sort((a, b) => sortKey(b).localeCompare(sortKey(a)))
+    .slice(0, 5);
+
+  const upcoming = matches.filter(m => !(m.score && m.score.ft)).slice(0, 15);
+
+  let html = '';
+
+  if (finished.length) {
+    html += `<p class="section-title">✅ نتایج اخیر</p>
+      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:0.75rem">
+        ⏱ این داده‌ها معمولاً با چند ساعت تاخیر (نه لحظه‌ای) آپدیت می‌شن.
+      </p>
+      <div class="fixture-list">`;
+    finished.forEach(m => html += fixtureCard(m, 'fin'));
+    html += '</div>';
+  } else {
+    html += `<div class="error-box" style="margin-bottom:1.5rem"><strong>ℹ️ توجه</strong>جام جهانی هنوز شروع نشده یا نتایج این بازی‌ها ثبت نشده. برنامه کامل بازی‌ها رو پایین می‌بینی.</div>`;
+  }
+
+  html += `<p class="section-title">📅 برنامه بازی‌های گروهی</p><div class="fixture-list">`;
+  groupStage.slice(0, 20).forEach(m => html += fixtureCard(m, m.score && m.score.ft ? 'fin' : 'ns'));
+  html += '</div>';
+
+  html += `<p class="section-title">🏆 مرحله حذفی</p><div class="fixture-list">`;
+  knockout.slice(0, 10).forEach(m => html += fixtureCard(m, m.score && m.score.ft ? 'fin' : 'ns'));
+  html += '</div>';
+
+  container.innerHTML = html;
+}
+
+function fixtureCard(m, type) {
+  const home = translateTeam(m.team1);
+  const away = translateTeam(m.team2);
+  const date = new Date(m.date).toLocaleDateString('fa-IR');
+  const time = m.time || '';
+  const round = m.round || '';
+
+  const homeFlag = TEAMS[home] ? flagImg(TEAMS[home].flag, 22) : '';
+  const awayFlag = TEAMS[away] ? flagImg(TEAMS[away].flag, 22) : '';
+
+  const statusMap = {
+    fin: '<span class="status-badge status-fin">پایان</span>',
+    ns: '<span class="status-badge status-ns">برنامه‌ریزی شده</span>'
+  };
+
+  let scoreHtml;
+  if (m.score && m.score.ft) {
+    scoreHtml = `<div class="fixture-score">${m.score.ft[0]} - ${m.score.ft[1]}</div>`;
+  } else {
+    scoreHtml = `<div class="fixture-time">${time}</div>`;
+  }
+
+  return `
+    <div class="fixture-card">
+      <div class="fixture-team home">${home} ${homeFlag}</div>
+      <div class="fixture-mid">
+        ${scoreHtml}
+        ${statusMap[type]}
+        <div class="fixture-date">${date} · ${round}</div>
+      </div>
+      <div class="fixture-team away">${awayFlag} ${away}</div>
+    </div>`;
+}
+
+// ─── Groups & Standings ──────────────────────────────────────────────────────
+async function loadGroups() {
+  const container = document.getElementById('groups-content');
+  container.innerHTML = '<div class="loading">در حال محاسبه جدول گروه‌ها...</div>';
+
+  try {
+    const matches = await ensureMatchesLoaded();
+    const groupMatches = matches.filter(m => m.group);
+    const groups = {};
+
+    groupMatches.forEach(m => {
+      const g = m.group;
+      if (!groups[g]) groups[g] = {};
+      const home = translateTeam(m.team1);
+      const away = translateTeam(m.team2);
+      if (!groups[g][home]) groups[g][home] = newGroupRow(home);
+      if (!groups[g][away]) groups[g][away] = newGroupRow(away);
+
+      if (m.score && m.score.ft) {
+        const [hg, ag] = m.score.ft;
+        updateRow(groups[g][home], hg, ag);
+        updateRow(groups[g][away], ag, hg);
+      }
+    });
+
+    renderGroups(container, groups);
+  } catch (err) {
+    console.error(err);
+    container.innerHTML = `<div class="error-box"><strong>⚠️ خطا:</strong>${err.message}</div>`;
+  }
+}
+
+function newGroupRow(name) {
+  return { name, played: 0, win: 0, draw: 0, loss: 0, gf: 0, ga: 0, pts: 0 };
+}
+
+function updateRow(row, gf, ga) {
+  row.played++;
+  row.gf += gf;
+  row.ga += ga;
+  if (gf > ga) { row.win++; row.pts += 3; }
+  else if (gf === ga) { row.draw++; row.pts += 1; }
+  else { row.loss++; }
+}
+
+function renderGroups(container, groups) {
+  const groupNames = Object.keys(groups).sort();
+  let html = '<div class="groups-grid">';
+
+  groupNames.forEach(g => {
+    const rows = Object.values(groups[g]).sort((a, b) => {
+      if (b.pts !== a.pts) return b.pts - a.pts;
+      const gdA = a.gf - a.ga, gdB = b.gf - b.ga;
+      if (gdB !== gdA) return gdB - gdA;
+      return b.gf - a.gf;
+    });
+
+    html += `<div class="group-card"><h3>${g}</h3>
+      <table class="group-table">
+        <thead><tr><th>تیم</th><th>ب</th><th>م</th><th>ش</th><th>گل</th><th>امتیاز</th></tr></thead>
+        <tbody>`;
+
+    rows.forEach((r, i) => {
+      const flagCode = (TEAMS[r.name] && TEAMS[r.name].flag) || '';
+      const flag = flagCode ? flagImg(flagCode, 18) : '';
+      html += `<tr class="${i < 2 ? 'qualifies' : ''}">
+        <td>${flag} ${r.name}</td>
+        <td>${r.win}</td>
+        <td>${r.draw}</td>
+        <td>${r.loss}</td>
+        <td>${r.gf}-${r.ga}</td>
+        <td><strong>${r.pts}</strong></td>
+      </tr>`;
+    });
+
+    html += '</tbody></table></div>';
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+</script>
+</body>
+</html>
